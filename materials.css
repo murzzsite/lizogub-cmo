@@ -85,3 +85,20 @@
 .links{display:flex;gap:8px 20px;flex-wrap:wrap}
 @media(max-width:900px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:1fr}}
 @media(max-width:560px){.say{grid-template-columns:1fr}.who{text-align:left;justify-self:start;padding:6px 12px}.dbar__act .btn{padding:10px 16px;min-height:44px;font-size:15px}}
+
+/* channels.html */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.toc a{font:600 14px/1 var(--font-t);padding:11px 14px;background:var(--tone);text-decoration:none;color:var(--ink)}
+.toc a:hover{background:var(--ink);color:var(--surface)}
+.olist{display:grid;gap:10px;padding-left:1.4em;margin:0}
+.olist li{line-height:1.5;overflow-wrap:anywhere;padding-left:4px}
+.need{background:#fff2a8;color:var(--ink);padding:1px 5px}
+.txt{background:var(--surface);border-left:6px solid var(--tone);padding:14px 18px;margin:0 0 12px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.55;max-width:74ch}
+.calc2{display:grid;gap:12px;max-width:420px;background:var(--surface);padding:20px}
+.calc2 label{font-weight:600;font-size:15px}
+.calc2 input{font:inherit;padding:12px 14px;border:2px solid var(--ink);background:#fff;width:100%;border-radius:0;box-sizing:border-box}
+.calc2 p{margin:0}
+.calc2 output{font:700 24px var(--font-d);letter-spacing:-.02em;color:var(--ink)}
+.sec h3{font:700 19px/1.2 var(--font-d);margin:22px 0 10px}
+.dtab--wide{min-width:560px}
+@media(max-width:560px){.txt{padding:12px 14px}}

@@ -13,3 +13,5 @@
 - scripts.html: скрипты продаж
 - presentation.html: презентация для лидов (публичная, в sitemap)
 - outreach.html: скрипт холодных сообщений
+- channels.html: карта каналов для посевов (noindex)
+- blog: .blog-kit, articles/, blog.config.json (SEO-блог, пакет Максимум)

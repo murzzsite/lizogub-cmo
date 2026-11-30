@@ -1,0 +1,37 @@
+{
+  "siteName": "Ольга Лизогуб",
+  "siteUrl": "https://ollizogub.ru",
+  "lang": "ru",
+  "repo": "murzzsite/lizogub-cmo",
+  "ref": "27UD4AXXF6",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Статьи Ольги Лизогуб о маркетинге для собственников бизнеса: бюджет, подрядчики, внешний директор по маркетингу, как считать окупаемость каналов.",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Ольга Лизогуб",
+    "jobTitle": "Маркетинг-стратег, внешний директор по маркетингу",
+    "type": "Person"
+  },
+  "ctaTitle": "Хотите разобрать свой маркетинг?",
+  "ctaText": "Запишитесь на бесплатную диагностику: за 20-30 минут разберём вашу ситуацию и подскажем следующий шаг.",
+  "ctaButton": "Записаться на диагностику",
+  "ctaUrl": "/#contact",
+  "disclaimer": "",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/presentation.html"
+  ],
+  "indexNowKey": "3338e09bee319a183ca84a038f00f1cd",
+  "previewSecret": "b7276593754a7cdd",
+  "theme": {
+    "accent": "var(--mk-accent)",
+    "surface": "var(--surface)",
+    "ink": "var(--ink)",
+    "soft": "var(--mk-muted)",
+    "accent-soft": "color-mix(in srgb, var(--mk-accent) 10%, #ffffff)"
+  }
+}
