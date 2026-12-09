@@ -1,24 +1,20 @@
 {
   "site": "https://ollizogub.ru",
-  "updated": "2026-12-08",
-  "awaiting": [
-    {
-      "slug": "kak-poschitat-okupaemost-marketinga-po-kanalam",
-      "path": "articles/kak-poschitat-okupaemost-marketinga-po-kanalam.md",
-      "title": "Как посчитать окупаемость маркетинга по каналам: пошаговый разбор для собственника",
-      "description": "Пошаговый расчёт окупаемости маркетинга: как собрать расходы, связать их с выручкой по каналам, найти каналы, которые не окупаются, и перенести бюджет.",
-      "reading_time": "10 мин чтения",
-      "preview_url": "https://ollizogub.ru/blog/preview/425fdbbc288a/kak-poschitat-okupaemost-marketinga-po-kanalam/"
-    },
+  "updated": "2026-12-09",
+  "awaiting": [],
+  "scheduled": [
     {
       "slug": "vneshniy-direktor-po-marketingu-chto-eto",
-      "path": "articles/vneshniy-direktor-po-marketingu-chto-eto.md",
       "title": "Внешний директор по маркетингу: что это такое, чем отличается от маркетолога и когда он нужен бизнесу",
-      "description": "Внешний директор по маркетингу (CMO на аутсорсе): чем занимается, чем отличается от маркетолога и агентства, когда он нужен и как не переплатить.",
-      "reading_time": "10 мин чтения",
-      "preview_url": "https://ollizogub.ru/blog/preview/eee3a436a0be/vneshniy-direktor-po-marketingu-chto-eto/"
+      "date": "2026-12-16"
     }
   ],
-  "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "kak-poschitat-okupaemost-marketinga-po-kanalam",
+      "title": "Как посчитать окупаемость маркетинга по каналам: пошаговый разбор для собственника",
+      "url": "https://ollizogub.ru/blog/kak-poschitat-okupaemost-marketinga-po-kanalam/",
+      "date": "2026-12-09"
+    }
+  ]
 }
