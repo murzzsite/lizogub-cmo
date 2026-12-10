@@ -3,14 +3,6 @@
   "updated": "2026-12-10",
   "awaiting": [
     {
-      "slug": "lidy-est-a-prodazh-net",
-      "path": "articles/lidy-est-a-prodazh-net.md",
-      "title": "Лиды есть, а продаж нет: как рассудить маркетинг и продажи",
-      "description": "Маркетинг говорит, что лиды есть, продажи говорят, что они плохие. Как собственнику разобраться по цифрам и не выбирать сторону на слух.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://ollizogub.ru/blog/preview/0056595516b2/lidy-est-a-prodazh-net/"
-    },
-    {
       "slug": "povtornye-prodazhi-po-klientskoy-baze",
       "path": "articles/povtornye-prodazhi-po-klientskoy-baze.md",
       "title": "Повторные продажи: как разобрать клиентскую базу до новой рекламы",
@@ -20,6 +12,11 @@
     }
   ],
   "scheduled": [
+    {
+      "slug": "lidy-est-a-prodazh-net",
+      "title": "Лиды есть, а продаж нет: как рассудить маркетинг и продажи",
+      "date": "2026-12-23"
+    },
     {
       "slug": "vneshniy-direktor-po-marketingu-chto-eto",
       "title": "Внешний директор по маркетингу: что это такое, чем отличается от маркетолога и когда он нужен бизнесу",
