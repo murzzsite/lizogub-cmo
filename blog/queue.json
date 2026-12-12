@@ -1,6 +1,6 @@
 {
   "site": "https://ollizogub.ru",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "awaiting": [],
   "scheduled": [
     {
@@ -12,14 +12,15 @@
       "slug": "povtornye-prodazhi-po-klientskoy-baze",
       "title": "Повторные продажи: как разобрать клиентскую базу до новой рекламы",
       "date": "2026-12-20"
-    },
-    {
-      "slug": "vneshniy-direktor-po-marketingu-chto-eto",
-      "title": "Внешний директор по маркетингу: что это такое, чем отличается от маркетолога и когда он нужен бизнесу",
-      "date": "2026-12-13"
     }
   ],
   "published": [
+    {
+      "slug": "vneshniy-direktor-po-marketingu-chto-eto",
+      "title": "Внешний директор по маркетингу: что это такое, чем отличается от маркетолога и когда он нужен бизнесу",
+      "url": "https://ollizogub.ru/blog/vneshniy-direktor-po-marketingu-chto-eto/",
+      "date": "2026-12-13"
+    },
     {
       "slug": "kak-poschitat-okupaemost-marketinga-po-kanalam",
       "title": "Как посчитать окупаемость маркетинга по каналам: пошаговый разбор для собственника",
