@@ -1,16 +1,7 @@
 {
   "site": "https://ollizogub.ru",
   "updated": "2026-12-14",
-  "awaiting": [
-    {
-      "slug": "uvelichivat-li-reklamnyy-byudzhet",
-      "path": "articles/uvelichivat-li-reklamnyy-byudzhet.md",
-      "title": "Нужно ли увеличивать рекламный бюджет, если продажи стоят",
-      "description": "Что проверить до того, как добавить денег в рекламу: учёт по каналам, путь заявки до оплаты, клиентскую базу и юнит-экономику.",
-      "reading_time": "4 мин чтения",
-      "preview_url": "https://ollizogub.ru/blog/preview/23f05cea1ea2/uvelichivat-li-reklamnyy-byudzhet/"
-    }
-  ],
+  "awaiting": [],
   "scheduled": [
     {
       "slug": "lidy-est-a-prodazh-net",
@@ -21,6 +12,11 @@
       "slug": "povtornye-prodazhi-po-klientskoy-baze",
       "title": "Повторные продажи: как разобрать клиентскую базу до новой рекламы",
       "date": "2026-12-20"
+    },
+    {
+      "slug": "uvelichivat-li-reklamnyy-byudzhet",
+      "title": "Нужно ли увеличивать рекламный бюджет, если продажи стоят",
+      "date": "2026-12-23"
     }
   ],
   "published": [
