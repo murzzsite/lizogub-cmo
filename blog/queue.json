@@ -1,13 +1,8 @@
 {
   "site": "https://ollizogub.ru",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "lidy-est-a-prodazh-net",
-      "title": "Лиды есть, а продаж нет: как рассудить маркетинг и продажи",
-      "date": "2026-12-16"
-    },
     {
       "slug": "povtornye-prodazhi-po-klientskoy-baze",
       "title": "Повторные продажи: как разобрать клиентскую базу до новой рекламы",
@@ -20,6 +15,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "lidy-est-a-prodazh-net",
+      "title": "Лиды есть, а продаж нет: как рассудить маркетинг и продажи",
+      "url": "https://ollizogub.ru/blog/lidy-est-a-prodazh-net/",
+      "date": "2026-12-16"
+    },
     {
       "slug": "vneshniy-direktor-po-marketingu-chto-eto",
       "title": "Внешний директор по маркетингу: что это такое, чем отличается от маркетолога и когда он нужен бизнесу",
