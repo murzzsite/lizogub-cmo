@@ -1,13 +1,8 @@
 {
   "site": "https://ollizogub.ru",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "povtornye-prodazhi-po-klientskoy-baze",
-      "title": "Повторные продажи: как разобрать клиентскую базу до новой рекламы",
-      "date": "2026-12-20"
-    },
     {
       "slug": "uvelichivat-li-reklamnyy-byudzhet",
       "title": "Нужно ли увеличивать рекламный бюджет, если продажи стоят",
@@ -15,6 +10,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "povtornye-prodazhi-po-klientskoy-baze",
+      "title": "Повторные продажи: как разобрать клиентскую базу до новой рекламы",
+      "url": "https://ollizogub.ru/blog/povtornye-prodazhi-po-klientskoy-baze/",
+      "date": "2026-12-20"
+    },
     {
       "slug": "lidy-est-a-prodazh-net",
       "title": "Лиды есть, а продаж нет: как рассудить маркетинг и продажи",
