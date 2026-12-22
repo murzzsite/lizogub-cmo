@@ -24,7 +24,8 @@
   "staticPages": [
     "/",
     "/presentation.html",
-    "/voprosy.html"
+    "/voprosy.html",
+    "/kak-zakazat.html"
   ],
   "indexNowKey": "3338e09bee319a183ca84a038f00f1cd",
   "previewSecret": "b7276593754a7cdd",
