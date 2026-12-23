@@ -1,20 +1,49 @@
+/* Cookie choice and the existing analytics counter. */
 (function () {
-  var KEY = "cookie_notice_ok";
-  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
-  function show() {
-    var st = document.createElement("style");
-    st.textContent = ".ck{position:fixed;left:16px;bottom:16px;z-index:9999;box-sizing:border-box;max-width:560px;width:calc(100% - 32px);display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;background:#ffffff;color:#0b1b3a;border:1px solid #cbd2df;box-shadow:0 10px 30px rgba(11,27,58,.14);font:400 14px/1.45 'Golos Text',Arial,sans-serif}.ck p{margin:0;flex:1 1 240px}.ck a{color:#0b1b3a;text-decoration:underline}.ck button{flex:0 0 auto;border:0;border-radius:999px;padding:12px 22px;min-height:44px;background:#d5ac55;color:#0b1b3a;font:600 15px/1 'Golos Text',Arial,sans-serif;cursor:pointer}.ck button:focus-visible{outline:3px solid #0b1b3a;outline-offset:2px}@media(max-width:480px){.ck{left:12px;bottom:12px;width:calc(100% - 24px)}}";
-    document.head.appendChild(st);
-    var box = document.createElement("div");
-    box.className = "ck";
-    box.setAttribute("role", "region");
-    box.setAttribute("aria-label", "Уведомление о файлах cookie");
-    box.innerHTML = "<p>Сайт использует файлы cookie и хранит в браузере служебные данные, чтобы работать корректно. Продолжая пользоваться сайтом, вы соглашаетесь с этим. Подробнее в <a href=\"privacy.html\">политике конфиденциальности</a>.</p><button type=\"button\">Понятно</button>";
-    box.querySelector("button").addEventListener("click", function () {
-      try { localStorage.setItem(KEY, "1"); } catch (e) {}
-      box.remove();
-    });
-    document.body.appendChild(box);
+  'use strict';
+  const KEY = "cookie_notice_ok";
+  const source = document.currentScript;
+  const tracking = source && source.hasAttribute('data-metrika');
+  const base = source && source.src ? new URL('.', source.src).href : '/';
+  function loadMetrika() {
+    if (!tracking || window.__ymLoaded) return;
+    window.__ymLoaded = true;
+    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = "https://mc.yandex.ru/metrika/tag.js";
+    document.head.appendChild(tag);
+    window.ym(114606458, 'init', {"clickmap":true,"trackLinks":true,"accurateTrackBounce":true});
   }
-  if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
+  let choice;
+  try { choice = localStorage.getItem(KEY); } catch (_) {}
+  if (choice === 'yes') { loadMetrika(); return; }
+  if (choice === 'no') return;
+  function show() {
+    let bar = null;
+    if (!bar) {
+      const styles = document.createElement('style');
+      styles.textContent = ".consentBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:700px;margin:0 auto;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px;font:14px/1.45 'Golos Text',Arial,sans-serif;background:#fff;color:#0b1b3a;border:1px solid #cbd2df;box-shadow:0 10px 30px #0b1b3a24}.consentBar p{margin:0;flex:1 1 260px}.consentBar a{color:inherit;text-decoration:underline}.consentBar__actions{display:flex;gap:8px;flex-wrap:wrap}.consentBar button{font:600 14px/1.2 'Golos Text',Arial,sans-serif;padding:11px 15px;min-height:44px;border:1px solid currentColor;cursor:pointer;background:#d5ac55;color:#0b1b3a;border-radius:999px}.consentBar [data-cookie-choice=\"no\"]{background:transparent;color:inherit}.consentBar button:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:480px){.consentBar__actions{width:100%}.consentBar button{flex:1}}" ;
+      document.head.appendChild(styles);
+      bar = document.createElement('div');
+      bar.className = 'consentBar';
+      bar.setAttribute('role','region');
+      bar.setAttribute('aria-label','Уведомление о cookie');
+      bar.innerHTML = '<p>Сайт хранит технические данные. С вашего согласия подключаем Яндекс Метрику для статистики посещений. <a href="' + base + 'privacy.html">Подробнее</a></p><div class="consentBar__actions"><button type="button" data-cookie-choice="yes">Принять</button><button type="button" data-cookie-choice="no">Только необходимые</button></div>';
+      document.body.appendChild(bar);
+    }
+    bar.hidden = false;
+    const accept = bar.querySelector('[data-cookie-choice="yes"], #cookieOk');
+    const decline = bar.querySelector('[data-cookie-choice="no"], #cookieNo');
+    function choose(value) {
+      try { localStorage.setItem(KEY,value); } catch (_) {}
+      bar.hidden = true;
+      if (bar.classList.contains('consentBar')) bar.remove();
+      if (value === 'yes') loadMetrika();
+    }
+    accept.addEventListener('click', () => choose('yes'));
+    decline.addEventListener('click', () => choose('no'));
+  }
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded',show,{once:true});
 })();
