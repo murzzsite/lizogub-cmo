@@ -1,15 +1,24 @@
 {
   "site": "https://ollizogub.ru",
-  "updated": "2026-12-22",
-  "awaiting": [],
-  "scheduled": [
+  "updated": "2026-12-23",
+  "awaiting": [
+    {
+      "slug": "brif-na-marketologa-do-zapuska",
+      "path": "articles/brif-na-marketologa-do-zapuska.md",
+      "title": "Что передать маркетологу до запуска: бриф собственника бизнеса",
+      "description": "Перед запуском нового канала полезно договориться, как будет измеряться результат, и собрать данные о текущих продажах. Это помогает специалисту работать с реальным бизнесом и уменьшает число согласов",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://ollizogub.ru/blog/preview/893bb1d0ae7b/brif-na-marketologa-do-zapuska/"
+    }
+  ],
+  "scheduled": [],
+  "published": [
     {
       "slug": "uvelichivat-li-reklamnyy-byudzhet",
       "title": "Нужно ли увеличивать рекламный бюджет, если продажи стоят",
+      "url": "https://ollizogub.ru/blog/uvelichivat-li-reklamnyy-byudzhet/",
       "date": "2026-12-23"
-    }
-  ],
-  "published": [
+    },
     {
       "slug": "povtornye-prodazhi-po-klientskoy-baze",
       "title": "Повторные продажи: как разобрать клиентскую базу до новой рекламы",
