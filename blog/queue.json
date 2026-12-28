@@ -1,6 +1,6 @@
 {
   "site": "https://ollizogub.ru",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "awaiting": [
     {
       "slug": "brif-na-marketologa-do-zapuska",
@@ -29,6 +29,12 @@
   ],
   "scheduled": [],
   "published": [
+    {
+      "slug": "brief-podryadchiku-po-reklame",
+      "title": "Что добавить в бриф подрядчику по рекламе",
+      "url": "https://ollizogub.ru/blog/brief-podryadchiku-po-reklame/",
+      "date": "2026-12-28"
+    },
     {
       "slug": "uvelichivat-li-reklamnyy-byudzhet",
       "title": "Нужно ли увеличивать рекламный бюджет, если продажи стоят",
