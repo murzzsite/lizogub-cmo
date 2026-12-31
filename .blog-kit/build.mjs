@@ -122,7 +122,7 @@ function md(src) {
 const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ').replace(/\s+/g, ' ').trim();
 
 // ---------- site chrome (из index.html) ----------
-let indexHtml, headerHtml, footerHtml, hitScript, headLinks, themeColor, hasScript;
+let indexHtml, headerHtml, footerHtml, hitScript, headLinks, themeColor;
 const rewrite = html => html.replace(/(\s(?:href|src))="([^"]*)"/g, (_, a, u) => `${a}="${/^(https?:|\/\/|mailto:|tel:|data:|javascript:)/i.test(u) ? u : u.startsWith('#') ? BASE + '/' + u : fixUrl(u)}"`);
 function loadChrome() {
   indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -131,9 +131,8 @@ function loadChrome() {
   footerHtml = grab(/<footer[\s\S]*?<\/footer>/i);
   hitScript = (indexHtml.match(/<script>\(function\(\)\{try\{var u="https:\/\/lead-relay[^"]*\/hit"[\s\S]*?<\/script>/) || [''])[0];
   headLinks = (indexHtml.match(/<head>([\s\S]*?)<\/head>/i)?.[1].match(/<link[^>]+>/gi) || [])
-    .filter(t => /rel="(icon|preconnect|stylesheet|apple-touch-icon)"/.test(t)).map(rewrite).join('\n');
+    .filter(t => /rel="(icon|preconnect|stylesheet|apple-touch-icon)"/.test(t)).map(rewrite).filter(t => !t.includes('/blog/blog.css')).join('\n');
   themeColor = (indexHtml.match(/<meta name="theme-color"[^>]*>/i) || [''])[0];
-  hasScript = /<script[^>]+src="script\.js(\?[^"]*)?"/.test(indexHtml);
 }
 loadChrome();
 const theme = CFG.theme || {};
@@ -203,7 +202,34 @@ ${headerHtml}
 ${body}
 </main>
 ${footerHtml}
-${hasScript ? `<script src="${BASE}/script.js" defer></script>` : ''}
+<script data-blog-nav>
+(() => {
+  const button = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  if (!button || !nav) return;
+  button.setAttribute('aria-controls', nav.id);
+  if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label', 'Меню');
+  function show(open) {
+    nav.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+  }
+  const opened = () => button.getAttribute('aria-expanded') === 'true';
+  button.addEventListener('click', () => show(!opened()));
+  document.addEventListener('click', e => {
+    if (!opened() || button.contains(e.target)) return;
+    if (!nav.contains(e.target) || e.target.closest('a')) show(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opened()) {
+      show(false);
+      button.focus();
+    }
+  });
+  window.addEventListener('pageshow', () => show(false));
+  window.addEventListener('resize', () => { if (opened() && !button.offsetWidth) show(false); });
+  show(false);
+})();
+</script>
 ${fs.existsSync(path.join(ROOT, 'cookie.js')) ? `<script src="${BASE}/cookie.js" defer data-metrika></script>` : ''}
 ${hitScript}
 </body>

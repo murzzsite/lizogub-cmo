@@ -26,7 +26,6 @@
 <link rel="stylesheet" href="/motion.css">
 <link rel="stylesheet" href="/styles.css?v=3">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Лиды есть, а продаж нет: как рассудить маркетинг и продажи","description":"Маркетинг говорит, что лиды есть, продажи говорят, что они плохие. Как собственнику разобраться по цифрам и не выбирать сторону на слух.","inLanguage":"ru","datePublished":"2026-12-16","dateModified":"2026-12-16","mainEntityOfPage":"https://ollizogub.ru/blog/lidy-est-a-prodazh-net/","author":{"@type":"Person","name":"Ольга Лизогуб"},"publisher":{"@type":"Organization","name":"Ольга Лизогуб","url":"https://ollizogub.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ollizogub.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://ollizogub.ru/blog/"},{"@type":"ListItem","position":3,"name":"Лиды есть, а продаж нет: как рассудить маркетинг и продажи","item":"https://ollizogub.ru/blog/lidy-est-a-prodazh-net/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Кто должен определять, что такое хороший лид?","acceptedAnswer":{"@type":"Answer","text":"Маркетинг и продажи вместе, а собственник утверждает. Одно письменное определение убирает большую часть споров."}},{"@type":"Question","name":"Что посмотреть, если учёта почти нет?","acceptedAnswer":{"@type":"Answer","text":"Разберите вручную последние обращения: откуда пришли, что спросили, как быстро ответили, чем закончилось."}},{"@type":"Question","name":"Нужно ли увеличить рекламу?","acceptedAnswer":{"@type":"Answer","text":"Сначала проверьте, где потери. Если они после обращения, дополнительный трафик их только увеличит."}},{"@type":"Question","name":"Что будет на диагностике?","acceptedAnswer":{"@type":"Answer","text":"Разговор на 20-30 минут: разбираем запрос и смотрим 2-3 ключевые цифры. Она бесплатная."}}]}</script>
@@ -117,7 +116,34 @@
     <p class="foot__imprint">Фото: A.Davey, CC BY 2.0, Wikimedia Commons. ИП Лизогуб О.Н., ИНН 366305806890, ОГРНИП 319366800043883. © 2026 Ольга Лизогуб. Стратегический маркетинг и внешний CMO · <a href="/privacy.html">Конфиденциальность</a></p>
   </div>
 </footer>
-
+<script data-blog-nav>
+(() => {
+  const button = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  if (!button || !nav) return;
+  button.setAttribute('aria-controls', nav.id);
+  if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label', 'Меню');
+  function show(open) {
+    nav.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+  }
+  const opened = () => button.getAttribute('aria-expanded') === 'true';
+  button.addEventListener('click', () => show(!opened()));
+  document.addEventListener('click', e => {
+    if (!opened() || button.contains(e.target)) return;
+    if (!nav.contains(e.target) || e.target.closest('a')) show(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opened()) {
+      show(false);
+      button.focus();
+    }
+  });
+  window.addEventListener('pageshow', () => show(false));
+  window.addEventListener('resize', () => { if (opened() && !button.offsetWidth) show(false); });
+  show(false);
+})();
+</script>
 <script src="/cookie.js" defer data-metrika></script>
 
 </body>
