@@ -230,8 +230,25 @@ function withChecklistSource(lead) {
 
     /* ---------- форма → Worker → Telegram ---------- */
     const form = $('#leadForm'), msg = $('#formMsg');
+    let sendingLead = false;
+    async function submitLead(options) {
+      const request = new AbortController();
+      const deadline = setTimeout(() => request.abort(), 15000);
+      sendingLead = true;
+      try {
+        const response = await fetch(LEAD_ENDPOINT, { ...options, signal: request.signal });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const receipt = await response.json();
+        if (!receipt || receipt.ok !== true) throw new Error('No delivery confirmation');
+      } finally {
+        clearTimeout(deadline);
+        sendingLead = false;
+      }
+    }
+
     form && form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (sendingLead) return;
       {
         const fields = e.currentTarget.elements;
         if (fields._gotcha.value || e.currentTarget.querySelector('button[type="submit"]').disabled) return;
@@ -262,11 +279,10 @@ function withChecklistSource(lead) {
       payload.comment = 'Что беспокоит: ' + payload.topic + (payload.budget ? '. Бюджет на маркетинг в месяц: ' + payload.budget : '');
       btn.disabled = true; btn.textContent = 'Отправляем...'; msg.textContent = '';
       try {
-        const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
+        await submitLead({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
         try { window.ym && ym(114606458, 'reachGoal', 'lead'); } catch (e) {}
         msg.textContent = 'Заявка отправлена. Свяжусь с вами, чтобы согласовать время.'; form.reset();
-      } catch (err) { console.error(err); msg.textContent = 'Не отправилось. Попробуйте ещё раз или напишите в MAX.'; }
+      } catch (err) { console.error(err); msg.textContent = 'Не удалось подтвердить отправку. Данные остались в форме. Попробуйте ещё раз или напишите в MAX.'; }
       finally { btn.disabled = false; btn.textContent = orig; }
     });
   };
